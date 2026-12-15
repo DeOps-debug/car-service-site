@@ -21,3 +21,6 @@ The viewer uses glTF 2.0 (.glb) for vehicle geometry and Three.js OrbitControls 
 
 ## Accuracy gates
 No placeholder geometry, guessed wire colours, guessed pinouts or generic year ranges may be labelled as factory data. A model pack is marked VERIFIED only after cross-checking its source drawings and the exact vehicle variant. Differences between production years and ECU/harness revisions must be represented as separate variants.
+
+## Current prototype status
+The Android app contains a touch-enabled 3D viewer tab. The currently committed scene is an illustrative chassis/wiring mock-up for interaction testing only. Real vehicle body meshes and harness routes are not yet integrated. Do not use prototype paths, colours or connector positions for repairs.

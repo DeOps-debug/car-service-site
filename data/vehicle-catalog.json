@@ -1,0 +1,24 @@
+{
+  "catalogVersion": 1,
+  "notice": "Vehicle entries are navigation targets only. Do not treat this file as proof that diagrams or 3D models are available.",
+  "makes": [{
+    "id": "lada_vaz",
+    "name": "ВАЗ / LADA",
+    "models": [
+      {"id":"vaz_2108","name":"ВАЗ-2108","generation":"Samara"},
+      {"id":"vaz_2109","name":"ВАЗ-2109","generation":"Samara"},
+      {"id":"vaz_21099","name":"ВАЗ-21099","generation":"Samara"},
+      {"id":"vaz_2110","name":"ВАЗ-2110","generation":"110"},
+      {"id":"vaz_2111","name":"ВАЗ-2111","generation":"110"},
+      {"id":"vaz_2112","name":"ВАЗ-2112","generation":"110"},
+      {"id":"vaz_2113","name":"ВАЗ-2113","generation":"Samara-2"},
+      {"id":"vaz_2114","name":"ВАЗ-2114","generation":"Samara-2"},
+      {"id":"vaz_2115","name":"ВАЗ-2115","generation":"Samara-2"},
+      {"id":"lada_priora","name":"LADA Priora","generation":"2170/2171/2172"},
+      {"id":"lada_kalina","name":"LADA Kalina","generation":"1117/1118/1119"},
+      {"id":"lada_granta","name":"LADA Granta","generation":"2190/2191/2192/2194"},
+      {"id":"lada_largus","name":"LADA Largus","generation":"R90/F90"},
+      {"id":"lada_niva","name":"LADA Niva","generation":"Classic/Legend/Travel"}
+    ]
+  }]
+}

@@ -82,7 +82,7 @@ function makeCar(name){
  const realControls=["#hoodToggle","#engineToggle","#batteryToggle","#wheelsToggle","#xrayToggle","#partInfo","#partCatalog","#chassisToggle","#interiorToggle","#exhaustToggle"];
  if(name==="ВАЗ-2109"){
   realControls.forEach(sel=>{const el=document.querySelector(sel);if(el){const holder=sel==="#partCatalog"?el.parentElement.parentElement:el.parentElement;if(holder)holder.style.display="none";}});
-  view.innerHTML='<iframe title="Настоящая 3D-модель ВАЗ-2109" src="https://sketchfab.com/models/c7a68327a9f84a508e95959afd18497d/embed?autostart=1&preload=1&ui_theme=dark" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" style="width:100%;height:100%;border:0"></iframe>';
+  view.innerHTML='<iframe title="Настоящая 3D-модель ВАЗ-2109" src="https://sketchfab.com/models/c9e2c33c127e4b6bba9ec937f6f2f6f3/embed?autostart=1&preload=1&ui_theme=dark" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" style="width:100%;height:100%;border:0"></iframe>';
   return;
  }
  realControls.forEach(sel=>{const el=document.querySelector(sel);if(el){const holder=sel==="#partCatalog"?el.parentElement.parentElement:el.parentElement;if(holder)holder.style.display="";}});

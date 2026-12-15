@@ -78,6 +78,15 @@ function box(w,h,d,x,y,z,material,parent=carGroup){return mesh(new THREE.BoxGeom
 function makeCar(name){
  if(!window.THREE){view.innerHTML='<div style="padding:20px">Для 3D-просмотра требуется подключение к интернету (загрузка 3D-движка).</div>';return}
  if(carGroup)scene.remove(carGroup);
+ carGroup=null;hoodGroup=null;engineGroup=null;batteryGroup=null;chassisGroup=null;interiorGroup=null;exhaustGroup=null;wheelGroups=[];
+ const realControls=["#hoodToggle","#engineToggle","#batteryToggle","#wheelsToggle","#xrayToggle","#partInfo","#partCatalog","#chassisToggle","#interiorToggle","#exhaustToggle"];
+ if(name==="ВАЗ-2109"){
+  realControls.forEach(sel=>{const el=document.querySelector(sel);if(el){const holder=sel==="#partCatalog"?el.parentElement.parentElement:el.parentElement;if(holder)holder.style.display="none";}});
+  view.innerHTML='<iframe title="Настоящая 3D-модель ВАЗ-2109" src="https://sketchfab.com/models/c7a68327a9f84a508e95959afd18497d/embed?autostart=1&preload=1&ui_theme=dark" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" style="width:100%;height:100%;border:0"></iframe>';
+  return;
+ }
+ realControls.forEach(sel=>{const el=document.querySelector(sel);if(el){const holder=sel==="#partCatalog"?el.parentElement.parentElement:el.parentElement;if(holder)holder.style.display="";}});
+ if(renderer&&renderer.domElement.parentElement!==view){view.innerHTML="";view.appendChild(renderer.domElement);}
  carGroup=new THREE.Group();scene.add(carGroup);wireGroup=new THREE.Group();carGroup.add(wireGroup);
  const kind=modelKinds[name]||'hatch';
  let dims={sedan:[4.45,1.42,1.72,1.18],hatch:[4.05,1.42,1.70,1.12],wagon:[4.55,1.45,1.73,1.22],liftback:[4.35,1.43,1.72,1.18],coupe:[4.20,1.36,1.72,1.08],van:[4.50,1.85,1.82,1.35],suv:[4.10,1.78,1.82,1.30],crossover:[4.20,1.65,1.82,1.28]}[kind];

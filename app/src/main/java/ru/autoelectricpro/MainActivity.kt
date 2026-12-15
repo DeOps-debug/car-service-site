@@ -1,6 +1,6 @@
 package ru.autoelectricpro
 
-import android.os.Bundle
+import android.os.Bundle\nimport android.webkit.WebView\nimport android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
@@ -15,16 +15,16 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.dp\nimport androidx.compose.ui.viewinterop.AndroidView
 
 private data class Vehicle(val make: String, val model: String, val years: String, val engine: String)
 private data class Circuit(val name: String, val detail: String)
 
 private val vehicles = listOf(
-    Vehicle("ВАЗ", "2114", "2001–2013", "1.5 / 1.6, инжектор"),
+    Vehicle("ВАЗ", "2108", "1984–2003", "карбюратор / инжектор"),\n    Vehicle("ВАЗ", "2109", "1987–2006", "карбюратор / инжектор"),\n    Vehicle("ВАЗ", "21099", "1990–2004", "карбюратор / инжектор"),\n    Vehicle("ВАЗ", "2113", "2004–2013", "1.5 / 1.6"),\n    Vehicle("ВАЗ", "2114", "2001–2013", "1.5 / 1.6, инжектор"),
     Vehicle("ВАЗ", "2115", "1997–2012", "1.5 / 1.6, инжектор"),
-    Vehicle("ВАЗ", "2110", "1995–2014", "1.5 / 1.6, инжектор"),
-    Vehicle("LADA", "Priora", "2007–2018", "1.6"),
+    Vehicle("ВАЗ", "2110", "1995–2014", "1.5 / 1.6, инжектор"),\n    Vehicle("ВАЗ", "2111", "1997–2009", "1.5 / 1.6, инжектор"),\n    Vehicle("ВАЗ", "2112", "1999–2008", "1.5 / 1.6, инжектор"),
+    Vehicle("LADA", "Priora 2170/2171/2172", "2007–2018", "1.6"),\n    Vehicle("LADA", "Largus", "2012–н.в.", "1.6 / 1.8"),\n    Vehicle("LADA", "Niva", "разные поколения", "1.7"),
     Vehicle("LADA", "Kalina", "2004–2013", "1.4 / 1.6"),
     Vehicle("LADA", "Granta", "2011–н.в.", "1.6")
 )
@@ -69,14 +69,14 @@ private fun AutoElectricApp() {
                 NavigationBar {
                     NavigationBarItem(selected = tab == 0, onClick = { tab = 0; activeCircuit = null }, icon = { Icon(Icons.Default.DirectionsCar, null) }, label = { Text("Автомобиль") })
                     NavigationBarItem(selected = tab == 1, onClick = { tab = 1; activeCircuit = null }, icon = { Icon(Icons.Default.Bolt, null) }, label = { Text("Диагностика") })
-                    NavigationBarItem(selected = tab == 2, onClick = { tab = 2; activeCircuit = null }, icon = { Icon(Icons.Default.SmartToy, null) }, label = { Text("GigaChat") })
+                    NavigationBarItem(selected = tab == 2, onClick = { tab = 2; activeCircuit = null }, icon = { Icon(Icons.Default.ViewInAr, null) }, label = { Text("3D модель") })\n                    NavigationBarItem(selected = tab == 3, onClick = { tab = 3; activeCircuit = null }, icon = { Icon(Icons.Default.SmartToy, null) }, label = { Text("GigaChat") })
                 }
             }
         ) { padding ->
             when (tab) {
                 0 -> VehicleScreen(selected, { selected = it; activeCircuit = null }, query, { query = it }, filtered, activeCircuit, { activeCircuit = it }, Modifier.padding(padding))
                 1 -> DiagnosticsScreen(selected, Modifier.padding(padding))
-                else -> AiScreen(Modifier.padding(padding))
+                2 -> ViewerScreen(Modifier.padding(padding))\n                else -> AiScreen(Modifier.padding(padding))
             }
         }
     }
@@ -152,5 +152,24 @@ private fun AiScreen(modifier: Modifier) {
         OutlinedTextField(message, { message = it }, Modifier.fillMaxWidth(), label = { Text("Опиши неисправность") }, minLines = 3)
         Button(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Default.Send, null); Spacer(Modifier.width(8.dp)); Text("Отправить") }
         Text("Пример: ВАЗ-2114, стартер крутит, бензонасос не включается.", style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun ViewerScreen(modifier: Modifier) {
+    Column(modifier.fillMaxSize()) {
+        Text("Интерактивная 3D-просмотрка", Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        AndroidView(
+            modifier = Modifier.fillMaxSize(),
+            factory = { context ->
+                WebView(context).apply {
+                    settings.javaScriptEnabled = true
+                    settings.domStorageEnabled = true
+                    settings.allowFileAccess = true
+                    webViewClient = WebViewClient()
+                    loadUrl("file:///android_asset/3d/index.html")
+                }
+            }
+        )
     }
 }

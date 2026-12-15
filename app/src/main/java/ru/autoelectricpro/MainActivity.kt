@@ -85,7 +85,7 @@ private fun AutoElectricApp() {
 @Composable
 private fun VehicleScreen(
     selected: Vehicle, onSelect: (Vehicle) -> Unit, query: String, onQuery: (String) -> Unit,
-    filtered: List<Vehicle>, active: Circuit?, onCircuit: (Circuit) -> Unit, modifier: Modifier
+    filtered: List<Vehicle>, active: Circuit?, onCircuit: (Circuit?) -> Unit, modifier: Modifier
 ) {
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Выбранный автомобиль", style = MaterialTheme.typography.titleMedium)
@@ -117,7 +117,7 @@ private fun VehicleScreen(
             }
         }
         if (active != null) {
-            AlertDialog(onDismissRequest = { onCircuit(Circuit("", "")) }, confirmButton = { TextButton(onClick = { onCircuit(Circuit("", "")) }) { Text("Понятно") } },
+            AlertDialog(onDismissRequest = { onCircuit(null) }, confirmButton = { TextButton(onClick = { onCircuit(null) }) { Text("Понятно") } },
                 title = { Text(active.name) },
                 text = { Text("Для ${selected.make} ${selected.model} пока нет проверенной схемы в локальной базе. Раздел зарезервирован для точной схемы с годом, двигателем и ЭБУ. Не подключайте провода по неподтверждённым данным.") })
         }

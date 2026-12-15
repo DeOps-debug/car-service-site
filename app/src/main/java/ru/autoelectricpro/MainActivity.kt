@@ -1,6 +1,6 @@
 package ru.autoelectricpro
 
-import android.os.Bundle\nimport android.webkit.WebView\nimport android.webkit.WebViewClient
+import android.os.Bundle\nimport android.webkit.WebView\nimport android.webkit.WebViewClient\nimport androidx.webkit.WebViewAssetLoader
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
@@ -62,7 +62,7 @@ private fun AutoElectricApp() {
             topBar = {
                 TopAppBar(
                     title = { Column { Text("AUTO ELECTRIC PRO", fontWeight = FontWeight.Bold); Text("Помощник автоэлектрика", style = MaterialTheme.typography.labelSmall) } },
-                    actions = { IconButton(onClick = { tab = 2 }) { Icon(Icons.Default.SmartToy, "ИИ-помощник") } }
+                    actions = { IconButton(onClick = { tab = 3 }) { Icon(Icons.Default.SmartToy, "ИИ-помощник") } }
                 )
             },
             bottomBar = {

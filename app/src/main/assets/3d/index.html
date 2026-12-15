@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AUTO ELECTRIC PRO — 3D</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#eef4f7;font:14px Arial}
+#view{position:absolute;inset:0}#hud{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.pill{background:#1d2b36dd;border:1px solid #405463;border-radius:10px;padding:8px 10px}
+#layers{position:absolute;left:10px;bottom:12px;max-width:62%;display:flex;flex-direction:column;gap:6px}
+button{color:#eef4f7;background:#243744;border:1px solid #496273;border-radius:9px;padding:9px;text-align:left}
+button.active{background:#145b70;border-color:#50c9e8}
+#hint{position:absolute;right:10px;bottom:12px;max-width:32%;line-height:1.35}
+#error{position:absolute;inset:35% 12px auto;text-align:center;color:#ffcc80}
+</style></head><body>
+<div id="view"></div><div id="hud"><div class="pill"><b>3D ЭЛЕКТРОПРОВОДКА</b></div><div class="pill">Демо-макет • не заводская схема</div></div>
+<div id="layers">
+<button class="active" data-layer="all">Вся модель</button>
+<button data-layer="engine">Подкапотный жгут</button>
+<button data-layer="dash">Панель приборов</button>
+<button data-layer="cabin">Салонный жгут</button>
+<button data-layer="rear">Задний жгут и фонари</button>
+<button data-layer="fuel">Насос и датчики</button>
+</div><div id="hint" class="pill">Вращение: один палец<br>Масштаб: щипок двумя пальцами<br>Перемещение: двумя пальцами</div>
+<div id="error"></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+const root=document.getElementById('view');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x101820);
+const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(7,6,9);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);root.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,0.8,0);
+scene.add(new THREE.HemisphereLight(0xdceeff,0x26313b,2));
+const light=new THREE.DirectionalLight(0xffffff,2.2);light.position.set(5,10,7);scene.add(light);
+const car=new THREE.Group();scene.add(car);
+function box(w,h,d,x,y,z,color,opacity=1){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,transparent:opacity<1,opacity,roughness:.65,metalness:.1}));m.position.set(x,y,z);car.add(m);return m}
+box(5.8,.22,2.3,0,.7,0,0x71808a,.34); // floorpan
+box(3.3,.95,1.9,-.35,1.25,0,0x82919a,.18); // cabin shell
+box(1.35,.8,1.8,1.85,1.05,0,0x52636e,.45); // engine bay
+box(1.25,.65,1.75,-2.25,1.0,0,0x52636e,.45); // rear bay
+for(const x of [-2.0,2.0])for(const z of [-1.25,1.25]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.28,24),new THREE.MeshStandardMaterial({color:0x15191d}));wheel.rotation.x=Math.PI/2;wheel.position.set(x,.55,z);car.add(wheel)}
+// Simplified wire paths are illustrative only; actual paths must come from verified model-specific harness data.
+const layers={engine:[],dash:[],cabin:[],rear:[],fuel:[]};
+function wire(layer,pts,color,r=.035){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,48,r,8,false),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.13}));car.add(mesh);layers[layer].push(mesh)}
+wire('engine',[[1.3,1.35,0],[1.0,1.3,.45],[.2,1.0,.55],[-.5,.95,.5]],0xe53935);
+wire('engine',[[1.6,1.4,-.4],[.8,1.15,-.55],[.2,.95,-.5],[-.5,.95,-.5]],0x212121);
+wire('dash',[[-.5,1.1,.5],[-.9,1.45,.4],[-1.2,1.55,0],[-1.2,1.3,-.4]],0x2196f3);
+wire('dash',[[-.5,1.0,-.5],[-.8,1.3,-.55],[-1.2,1.45,-.2]],0xffeb3b);
+wire('cabin',[[-.8,.9,.4],[-1.4,.85,.55],[-2,.8,.55],[-2.5,.85,0]],0x4caf50);
+wire('cabin',[[-.8,.9,-.4],[-1.4,.85,-.55],[-2,.8,-.55],[-2.5,.85,0]],0x9c27b0);
+wire('rear',[[-2.2,.9,0],[-2.7,.9,.45],[-2.85,.9,.85]],0xff9800);
+wire('rear',[[-2.2,.9,0],[-2.7,.9,-.45],[-2.85,.9,-.85]],0xffffff);
+wire('fuel',[[1.1,.8,0],[.5,.55,0],[-.6,.55,0],[-2.1,.7,0]],0x00bcd4);
+const grid=new THREE.GridHelper(12,24,0x40515c,0x26343e);grid.position.y=.2;scene.add(grid);
+document.querySelectorAll('button[data-layer]').forEach(b=>b.onclick=()=>{document.querySelectorAll('button[data-layer]').forEach(x=>x.classList.remove('active'));b.classList.add('active');const v=b.dataset.layer;for(const [k,arr] of Object.entries(layers))arr.forEach(o=>o.visible=v==='all'||v===k)});
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
